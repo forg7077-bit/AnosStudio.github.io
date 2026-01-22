@@ -1,0 +1,341 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AnosStudio | Roblox Development</title>
+    <style>
+        /* --- Основные настройки и Шрифты --- */
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto+Mono:wght@400;700&display=swap');
+
+        :root {
+            --main-green: #00ff41;
+            --dark-green: #003b00;
+            --bg-black: #050505;
+            --card-bg: rgba(0, 20, 0, 0.7);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--bg-black);
+            color: white;
+            font-family: 'Roboto Mono', monospace;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* --- Фон (Зеленый Дым) --- */
+        .fog-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .fog-img {
+            position: absolute;
+            height: 100vh;
+            width: 300vw;
+            background: radial-gradient(circle, rgba(0, 255, 65, 0.15) 0%, transparent 60%);
+            filter: blur(40px);
+            animation: fogAnim 20s linear infinite alternate;
+        }
+
+        .fog-img:nth-child(2) {
+            top: 30%;
+            left: -50%;
+            background: radial-gradient(circle, rgba(0, 100, 0, 0.2) 0%, transparent 50%);
+            animation-duration: 35s;
+            animation-direction: alternate-reverse;
+        }
+
+        @keyframes fogAnim {
+            0% { transform: translateX(-10%); opacity: 0.4; }
+            100% { transform: translateX(10%); opacity: 0.8; }
+        }
+
+        /* --- Навигация --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 50px;
+            background: rgba(0, 0, 0, 0.8);
+            border-bottom: 1px solid var(--main-green);
+            box-shadow: 0 0 15px var(--dark-green);
+            backdrop-filter: blur(5px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--main-green);
+            text-shadow: 0 0 10px var(--main-green);
+            cursor: pointer;
+        }
+
+        .nav-links button {
+            background: transparent;
+            border: 1px solid var(--main-green);
+            color: var(--main-green);
+            padding: 10px 20px;
+            margin-left: 15px;
+            font-family: 'Orbitron', sans-serif;
+            cursor: pointer;
+            transition: 0.3s;
+            text-transform: uppercase;
+        }
+
+        .nav-links button:hover, .nav-links button.active {
+            background: var(--main-green);
+            color: black;
+            box-shadow: 0 0 20px var(--main-green);
+        }
+
+        /* --- Контент --- */
+        main {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+
+        .section {
+            display: none; /* Скрываем все секции по умолчанию */
+            max-width: 900px;
+            width: 100%;
+            animation: fadeIn 0.8s ease-in-out;
+        }
+
+        .section.active {
+            display: block; /* Показываем активную */
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        h1 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 3rem;
+            color: var(--main-green);
+            margin-bottom: 20px;
+            text-align: center;
+            text-shadow: 0 0 15px var(--main-green);
+        }
+
+        p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            text-align: center;
+            color: #ddd;
+        }
+
+        .highlight {
+            color: var(--main-green);
+            font-weight: bold;
+        }
+
+        .cta-btn {
+            display: block;
+            width: fit-content;
+            margin: 20px auto;
+            text-decoration: none;
+            background: var(--main-green);
+            color: black;
+            padding: 15px 30px;
+            font-weight: bold;
+            font-family: 'Orbitron', sans-serif;
+            border-radius: 5px;
+            transition: 0.3s;
+        }
+
+        .cta-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 0 25px var(--main-green);
+        }
+
+        /* --- Раздел Команда (Карточки) --- */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--dark-green);
+            padding: 20px;
+            border-radius: 10px;
+            transition: 0.3s;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card:hover {
+            border-color: var(--main-green);
+            box-shadow: 0 0 15px var(--dark-green);
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--main-green);
+            margin-bottom: 10px;
+            border-bottom: 1px solid var(--dark-green);
+            padding-bottom: 10px;
+        }
+
+        .salary {
+            display: inline-block;
+            background: var(--dark-green);
+            padding: 5px 10px;
+            border-radius: 5px;
+            margin-top: 10px;
+            font-weight: bold;
+            color: #fff;
+        }
+
+        .contact-box {
+            margin-top: 40px;
+            padding: 20px;
+            border: 2px dashed var(--main-green);
+            text-align: center;
+            background: rgba(0, 255, 65, 0.05);
+        }
+
+        /* --- Footer --- */
+        footer {
+            text-align: center;
+            padding: 20px;
+            font-size: 0.8rem;
+            color: #555;
+            border-top: 1px solid #111;
+        }
+
+        /* Адаптивность для телефонов */
+        @media (max-width: 600px) {
+            h1 { font-size: 2rem; }
+            nav { padding: 15px; flex-direction: column; gap: 15px; }
+            .nav-links button { margin: 0 5px; padding: 8px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="fog-container">
+        <div class="fog-img"></div>
+        <div class="fog-img"></div>
+    </div>
+
+    <nav>
+        <div class="logo" onclick="switchTab('home')">AnosStudio</div>
+        <div class="nav-links">
+            <button onclick="switchTab('home')" id="btn-home" class="active">Главная</button>
+            <button onclick="switchTab('team')" id="btn-team">Команда</button>
+        </div>
+    </nav>
+
+    <main>
+        <section id="home" class="section active">
+            <h1>WELCOME TO <br> ANOS STUDIO</h1>
+            
+            <p>
+                Добро пожаловать на наш сайт <strong>AnosStudio</strong>. Мы разрабатываем качественные и увлекательные режимы в <span class="highlight">Roblox</span>.
+            </p>
+            
+            <div style="text-align: center; margin: 30px 0; border: 1px solid var(--main-green); padding: 20px; background: rgba(0,0,0,0.5);">
+                <p>⚠️ Дата основания студии: <span class="highlight">21 января 2026 года</span>.</p>
+                <p>Для нас эта дата очень важна — именно сегодня началась наша история.</p>
+            </div>
+
+            <p>
+                Мы представляем наши игры в Roblox и ведем активную разработку. 
+                Следите за новостями и обновлениями в нашем Telegram канале:
+            </p>
+            
+            <a href="https://t.me/AnosSt0re" target="_blank" class="cta-btn">Telegram: AnosSt0re</a>
+            
+            <p style="margin-top: 40px; font-size: 0.9rem; color: #888;">
+                Хочешь стать частью истории? Загляни в раздел "Команда".
+            </p>
+        </section>
+
+
+        <section id="team" class="section">
+            <h1>JOIN THE TEAM</h1>
+            
+            <p>Здравствуй! Раз ты зашел в этот раздел, посмотри, что мы предлагаем.</p>
+            <p>Мы ищем таланты для создания лучшего режима. Пока что нам требуется <strong>по одному человеку</strong> на роль!</p>
+
+            <div class="team-grid">
+                <div class="card">
+                    <h3>Кодер</h3>
+                    <p>Разработка кода и полная ответственность за механики игры.</p>
+                    <div class="salary">Зарплата: 80 Robux</div>
+                </div>
+
+                <div class="card">
+                    <h3>Билдер</h3>
+                    <p>Ответственность за карту (Map Design) в нашем режиме.</p>
+                    <div class="salary">Зарплата: 50 Robux</div>
+                </div>
+
+                <div class="card">
+                    <h3>Дизайнер</h3>
+                    <p>Ответственность за красоту кнопок (UI), механик и общий дизайн.</p>
+                    <div class="salary">Зарплата: 60 Robux</div>
+                </div>
+            </div>
+
+            <div class="contact-box">
+                <p>💰 <strong>Условия:</strong> Зарплата выплачивается раз в месяц.</p>
+                <p>📈 <strong>Бонус:</strong> Вам будут выдаваться дополнительные робуксы с дохода режима!</p>
+                <br>
+                <p style="font-size: 1.2rem;">Писать сюда: <span class="highlight">@aresto1krat</span></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        &copy; 2026 AnosStudio. Все права защищены.
+    </footer>
+
+    <script>
+        function switchTab(tabName) {
+            // Убираем активный класс у всех секций
+            document.querySelectorAll('.section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            // Убираем активный класс у кнопок
+            document.querySelectorAll('.nav-links button').forEach(btn => {
+                btn.classList.remove('active');
+            });
+
+            // Добавляем активный класс нужной секции и кнопке
+            document.getElementById(tabName).classList.add('active');
+            document.getElementById('btn-' + tabName).classList.add('active');
+        }
+    </script>
+
+</body>
+</html>
